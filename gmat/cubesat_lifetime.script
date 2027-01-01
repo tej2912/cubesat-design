@@ -1,0 +1,54 @@
+% 1U CubeSat: altitude loss from drag over six months, starting at 550 km.
+% Solar activity is fixed at F10.7 = 150.
+
+Create Spacecraft CubeSat;
+CubeSat.DateFormat = UTCGregorian;
+CubeSat.Epoch = '01 Jun 2025 12:00:00.000';
+CubeSat.CoordinateSystem = EarthMJ2000Eq;
+CubeSat.DisplayStateType = Keplerian;
+CubeSat.SMA = 6928.137;      % 550 km above the equatorial radius
+CubeSat.ECC = 0.0001;
+CubeSat.INC = 97.6;
+CubeSat.RAAN = 47.72;        % ascending node at 10:30 local mean time
+CubeSat.AOP = 0;
+CubeSat.TA = 0;
+CubeSat.DryMass = 1.275;     % kg
+CubeSat.Cd = 2.2;
+CubeSat.Cr = 1.8;
+CubeSat.DragArea = 0.01;     % m^2, one 10 x 10 cm face
+CubeSat.SRPArea = 0.01;
+
+Create ForceModel LEOForces;
+LEOForces.CentralBody = Earth;
+LEOForces.PrimaryBodies = {Earth};
+LEOForces.PointMasses = {Sun, Luna};
+LEOForces.GravityField.Earth.Degree = 10;
+LEOForces.GravityField.Earth.Order = 10;
+LEOForces.GravityField.Earth.PotentialFile = 'JGM2.cof';
+LEOForces.Drag.AtmosphereModel = MSISE90;
+LEOForces.Drag.F107 = 150;
+LEOForces.Drag.F107A = 150;
+LEOForces.Drag.MagneticIndex = 3;
+LEOForces.SRP = On;
+
+Create Propagator LEOProp;
+LEOProp.FM = LEOForces;
+LEOProp.Type = RungeKutta89;
+LEOProp.InitialStepSize = 60;
+LEOProp.Accuracy = 1e-11;
+LEOProp.MinStep = 0.001;
+LEOProp.MaxStep = 120;
+
+Create ReportFile Decay;
+Decay.Filename = 'cubesat_decay.txt';
+Decay.WriteReport = true;
+Decay.WriteHeaders = true;
+
+Create Variable day;
+
+BeginMissionSequence;
+Report Decay CubeSat.ElapsedDays CubeSat.EarthMJ2000Eq.BrouwerLongSMA CubeSat.Earth.SMA;
+For day = 1:1:180;
+   Propagate LEOProp(CubeSat) {CubeSat.ElapsedDays = 1};
+   Report Decay day CubeSat.EarthMJ2000Eq.BrouwerLongSMA CubeSat.Earth.SMA;
+EndFor;

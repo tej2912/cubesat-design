@@ -1,0 +1,72 @@
+% 1U CubeSat: one week in a 550 km sun-synchronous orbit, with passes over Bengaluru.
+% Mass, orbit and node time come from the design report.
+
+Create Spacecraft CubeSat;
+CubeSat.DateFormat = UTCGregorian;
+CubeSat.Epoch = '01 Jun 2025 12:00:00.000';
+CubeSat.CoordinateSystem = EarthMJ2000Eq;
+CubeSat.DisplayStateType = Keplerian;
+CubeSat.SMA = 6928.137;      % 550 km above the equatorial radius
+CubeSat.ECC = 0.0001;
+CubeSat.INC = 97.6;
+CubeSat.RAAN = 47.72;        % ascending node at 10:30 local mean time
+CubeSat.AOP = 0;
+CubeSat.TA = 0;
+CubeSat.DryMass = 1.275;     % kg
+CubeSat.Cd = 2.2;
+CubeSat.Cr = 1.8;
+CubeSat.DragArea = 0.01;     % m^2, one 10 x 10 cm face
+CubeSat.SRPArea = 0.01;
+
+Create GroundStation Bengaluru;
+Bengaluru.CentralBody = Earth;
+Bengaluru.StateType = Spherical;
+Bengaluru.HorizonReference = Ellipsoid;
+Bengaluru.Location1 = 13.0348;
+Bengaluru.Location2 = 77.5117;
+Bengaluru.Location3 = 0.8;
+Bengaluru.MinimumElevationAngle = 5;
+
+Create ForceModel LEOForces;
+LEOForces.CentralBody = Earth;
+LEOForces.PrimaryBodies = {Earth};
+LEOForces.PointMasses = {Sun, Luna};
+LEOForces.GravityField.Earth.Degree = 10;
+LEOForces.GravityField.Earth.Order = 10;
+LEOForces.GravityField.Earth.PotentialFile = 'JGM2.cof';
+LEOForces.Drag.AtmosphereModel = MSISE90;
+LEOForces.Drag.F107 = 150;
+LEOForces.Drag.F107A = 150;
+LEOForces.Drag.MagneticIndex = 3;
+LEOForces.SRP = On;
+
+Create Propagator LEOProp;
+LEOProp.FM = LEOForces;
+LEOProp.Type = RungeKutta89;
+LEOProp.InitialStepSize = 60;
+LEOProp.Accuracy = 1e-11;
+LEOProp.MinStep = 0.001;
+LEOProp.MaxStep = 120;
+
+Create ContactLocator Passes;
+Passes.Target = CubeSat;
+Passes.Observers = {Bengaluru};
+Passes.Filename = 'cubesat_bengaluru_passes.txt';
+Passes.UseLightTimeDelay = false;
+Passes.UseStellarAberration = false;
+Passes.StepSize = 30;
+
+Create EclipseLocator Shadow;
+Shadow.Spacecraft = CubeSat;
+Shadow.OccultingBodies = {Earth};
+Shadow.Filename = 'cubesat_eclipses.txt';
+Shadow.UseLightTimeDelay = false;
+Shadow.UseStellarAberration = false;
+Shadow.StepSize = 30;
+
+Create GroundTrackPlot GroundTrack;
+GroundTrack.Add = {CubeSat, Bengaluru};
+GroundTrack.CentralBody = Earth;
+
+BeginMissionSequence;
+Propagate LEOProp(CubeSat) {CubeSat.ElapsedDays = 7};

@@ -1,0 +1,69 @@
+#==================================================================
+# OMERE 5.9.1.41289 - Solar protons fluence file
+#
+# File: B:\SATTELITE\solarMeanProtons.fle       
+# Creation: 28/04/2025 23:23:02
+#==================================================================
+
+# Model : ESP
+# Confidence level : 90
+# Period during solar activity : 1 year(s)
+
+#=========== Cutoff ===========
+# Cutoff model : Störmer
+# Magnetospheric cutoff : Vertical
+# Weather condition : Quiet
+# Earth shadow : YES
+
+
+# Confidence level = 90
+# Mission start = 2025
+# Lifetime : 1 years
+
+# == Orbit 1/1 ==
+# Orbit data :
+# Name :                                Orbit LEO1 POL
+# Duration :                            1 year(s)
+# Perigee :                             500.000000km
+# Apogee :                              500.000000km
+# Inclination :                         98.000°
+# Argument of Perigee :                 0.000°
+# Longitude of Ascending node :         0.000°
+# (with respect to Greenwich)
+# True Anomaly :                        0.000°
+# Period :                              5676.981s
+# Number of orbits :                    10
+# Number of points per orbit :          100
+
+# Energy spectrum :
+#    Energy       Diff fluence  Integ fluence
+#       MeV        cm-2.MeV-1          cm-2  
+    1.0000        2.02051e+10    3.88823e+10
+    3.0000        5.41914e+09    1.63782e+10
+    5.0000        2.06936e+09    9.58163e+09
+    7.0000        1.09933e+09    6.51350e+09
+   10.0000        5.49753e+08    4.29242e+09
+   15.0000        2.35409e+08    2.45920e+09
+   20.0000        1.23217e+08    1.60159e+09
+   25.0000        7.32241e+07    1.12331e+09
+   30.0000        4.72411e+07    8.29213e+08
+   35.0000        3.21540e+07    6.32652e+08
+   40.0000        2.29079e+07    4.97876e+08
+   45.0000        1.68644e+07    3.98197e+08
+   50.0000        1.27275e+07    3.26046e+08
+   55.0000        9.82242e+06    2.68850e+08
+   60.0000        7.71444e+06    2.26469e+08
+   70.0000        4.98261e+06    1.63308e+08
+   80.0000        3.37042e+06    1.23012e+08
+   90.0000        2.36718e+06    9.38243e+07
+  100.0000        1.68374e+06    7.45820e+07
+  125.0000        8.22459e+05    4.48097e+07
+  150.0000        4.64437e+05    2.91701e+07
+  175.0000        2.81118e+05    2.00896e+07
+  200.0000        1.81073e+05    1.43992e+07
+  225.0000        1.22103e+05    1.06808e+07
+  250.0000        8.65556e+04    8.09135e+06
+  275.0000        6.25004e+04    6.25337e+06
+  300.0000        4.50958e+04    4.90842e+06
+
+
